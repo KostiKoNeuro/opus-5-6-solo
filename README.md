@@ -2,7 +2,7 @@
 
 [YouTube-канал «Ботанутый Костя» / YouTube channel](https://www.youtube.com/@kosti_neuro)
 
-Ролик скоро / The video is coming soon
+[Смотреть ролик на YouTube](https://youtu.be/vEabXXmWHdE) · [Watch the video (in Russian)](https://youtu.be/vEabXXmWHdE)
 
 [Играть в браузере / Play in the browser](https://rating.kostya.app/opus-5-6/) · [Все модели в рейтинге / All models in the rating](https://rating.kostya.app)
 
@@ -24,6 +24,20 @@ Claude Opus 5.6 in Claude Code at maximum thinking: five tasks, one prompt each,
 Модель работала по подписке, доплаты не было: цена посчитана по токенам и тарифу API. Большая часть токенов взята из кэша. Три фона и музыка мультфильма заказаны через kie.ai, отдельно $0,15.
 
 The model ran on a subscription with no extra spend; prices are the API list rate for the same tokens, most of them cached. The cartoon's three backgrounds and music were ordered through kie.ai for another $0.15.
+
+<details>
+<summary>Оценки (спойлер: сначала посмотрите ролик) / Scores (spoiler: watch the video first)</summary>
+
+| # | Тест / Test | Оценка / Score |
+|---|---|---:|
+| 1 | Снег на рабочем столе / Desktop snow | 10/10 |
+| 2 | Мультфильм / Cartoon | 9,5/10 |
+| 3 | Снежный шар / Snow globe | 10/10 |
+| 4 | Бой с чемпионом / Snowball bot | 10/10 |
+| 5 | Своя GTA / GTA | 10/10 |
+| | **Итого / Total** | **49,5/50** |
+
+</details>
 
 ## Как запустить / How to run
 
