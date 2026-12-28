@@ -1,0 +1,30 @@
+© 2026 Ботанутый Костя (KostiKoNeuro). All rights reserved.
+Оригинал: https://rating.kostya.app · YouTube: https://www.youtube.com/@kosti_neuro
+
+RU
+Игры и код в этом репозитории сделаны для канала «Ботанутый Костя».
+Можно: играть, смотреть код, изучать его и запускать у себя для себя.
+Нельзя без письменного разрешения автора: копировать и перезаливать игры на другие сайты
+и площадки (Яндекс Игры, Poki, CrazyGames, itch.io, Game Distribution, VK Play и любые другие),
+выдавать их за свои, продавать, встраивать в чужие сайты и использовать в коммерческих целях.
+Разрешение: https://t.me/kosti_neuro
+
+EN
+The games and code in this repository were made for the «Ботанутый Костя» YouTube channel.
+You may: play the games, read and study the code, and run it locally for yourself.
+Without the author's written permission you may not: copy or re-upload the games to other
+sites or platforms (Yandex Games, Poki, CrazyGames, itch.io, GameDistribution, VK Play or any other),
+present them as your own, sell them, embed them in other sites, or use them commercially.
+Permission requests: https://t.me/kosti_neuro
+
+Third-party components / Сторонние компоненты
+Библиотеки, шрифты, модели и звуки сторонних авторов остаются под своими лицензиями;
+условия выше на них не распространяются. Third-party libraries, fonts, models and sounds
+keep their own licenses; the terms above do not apply to them.
+3-snow-globe/game: three.js 0.188 (MIT); Poly Haven HDRI and textures (CC0); see 3-snow-globe/game/README.md
+5-gta/game: three.js 0.188 (MIT), Rapier 0.21 (Apache-2.0), Google Fonts (SIL OFL 1.1), people and cars by Quaternius (CC0 1.0),
+  music by Kevin MacLeod, incompetech.com (CC BY 4.0), voices generated with Kokoro-82M (Apache-2.0); see 5-gta/game/README.md
+License and credits files:
+  5-gta/game/assets/licenses/three.js-MIT.txt
+  5-gta/game/assets/licenses/rapier-Apache-2.0.txt
+  5-gta/game/assets/licenses/fonts-OFL-1.1.txt

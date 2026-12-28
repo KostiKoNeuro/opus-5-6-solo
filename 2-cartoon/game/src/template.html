@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b2c">
+<title>The Snowman Who Wanted to See Summer</title>
+<meta name="description" content="A wordless New Year cartoon.">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#070b2c;overflow:hidden}
+body{display:grid;place-items:center;font-family:ui-rounded,"SF Pro Rounded","Segoe UI",Nunito,system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 40%,#13235f,#070b2c 70%)}
+#stage{position:relative;width:min(100vw,177.778vh);width:min(100vw,177.778dvh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+canvas{display:block;width:100%;height:100%}
+.ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2.2cqw;padding-bottom:5.5cqw;opacity:1;transition:opacity .5s}
+.ui[hidden]{display:none}
+.ui.off{opacity:0;pointer-events:none}
+#end{background:linear-gradient(to top,rgba(5,8,40,.72),rgba(5,8,40,0) 62%)}
+.row{display:flex;gap:2cqw;align-items:center;justify-content:center}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:999px;min-height:44px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .16s,box-shadow .16s,background .16s}
+.main{font-size:max(17px,2.5cqw);padding:.62em 1.5em .66em;color:#4a1d00;background:linear-gradient(#ffd977,#ff9d2e);box-shadow:0 .35em 0 #c4600f,0 .9em 1.8em rgba(4,6,30,.5),inset 0 .1em 0 rgba(255,255,255,.65)}
+.alt{font-size:max(16px,2cqw);padding:.62em 1.35em;color:#fff;background:rgba(18,30,92,.82);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 .6em 1.4em rgba(4,6,30,.4)}
+button:hover{transform:translateY(-2px) scale(1.03)}
+button:active{transform:translateY(3px) scale(.99)}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#start .main{font-size:max(20px,3.1cqw);position:relative;font-variant-emoji:text}
+#start .main::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 0 0 rgba(255,214,120,.75);animation:p 2s ease-out infinite}
+@keyframes p{to{box-shadow:0 0 0 1.1em rgba(255,214,120,0)}}
+#plot{max-width:min(90cqw,max(300px,60cqw));padding:.85em 1.3em;border-radius:1.1em;color:#1c2450;background:#fff9ec;font-size:max(13px,1.72cqw);line-height:1.42;font-weight:600;text-align:center;text-wrap:balance;box-shadow:0 1em 2.4em rgba(4,6,30,.5)}
+#plot[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#start .main::after{animation:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <canvas id="cv" width="1920" height="1080" role="img" aria-label="A wordless cartoon about a snowman who wants to see summer"></canvas>
+  <div class="ui" id="start"><button class="main" id="play" disabled>▶ Watch</button></div>
+  <div class="ui off" id="end" hidden>
+    <p id="plot" hidden>__PLOT__</p>
+    <div class="row"><button class="main" id="again">Watch again</button><button class="alt" id="plotBtn" aria-expanded="false" aria-controls="plot">Plot</button></div>
+  </div>
+</main>
+<script>
+/*__ART__*/
+/*__SCENES__*/
+const DATA = /*__DATA__*/{};
+/*__PLAYER__*/
+</script>
+</body>
+</html>

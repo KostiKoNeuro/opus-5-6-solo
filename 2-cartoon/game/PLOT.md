@@ -1,0 +1,1 @@
+A snowman who longs for summer lets the sun melt him, spends the season as a cloud in sunglasses, and snows back home on New Year's Eve with a suntan, so now every other snowman is queuing up to melt.

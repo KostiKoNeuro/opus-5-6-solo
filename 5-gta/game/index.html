@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- kostya-guard v1 --><script>/*! kostya-guard v1 · © 2026 Ботанутый Костя · All rights reserved · Original: https://rating.kostya.app · See LICENSE */
+(function () {
+  var OK = /^((?:[a-z0-9-]+\.)*kostya\.app|kostikoneuro\.github\.io|localhost|127\.0\.0\.1|\[::1\]|::1|[a-z0-9-]+\.localhost)$/i;
+  function good(h) { return !h || OK.test(h); }
+  function host(u) { try { return u && u !== 'null' ? new URL(u).hostname : ''; } catch (e) { return ''; } }
+  var L = location, bad = !(L.protocol === 'file:' || good(L.hostname));
+  try {
+    var A = L.ancestorOrigins;
+    if (A) for (var i = 0; i < A.length; i++) if (!good(host(A[i]))) bad = true;
+  } catch (e) {}
+  try { if (!bad && window.top !== window && !good(host(document.referrer))) bad = true; } catch (e) {}
+  if (!bad) return;
+  try { window.stop(); } catch (e) {}
+  var ru = /^ru|^uk|^be|^kk/i.test(navigator.language || ''), url = 'https://rating.kostya.app/';
+  var html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>rating.kostya.app</title></head>' +
+    '<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f1630;color:#fff;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center">' +
+    '<div style="max-width:520px;padding:32px"><div style="font-size:48px">🎮</div>' +
+    '<h1 style="font-size:26px;margin:12px 0">' + (ru ? 'Оригинал игры — на rating.kostya.app' : 'The original game is on rating.kostya.app') + '</h1>' +
+    '<p style="opacity:.8">' + (ru ? 'Эту игру сделали для канала «Ботанутый Костя». Копировать и перезаливать её на другие сайты нельзя. Играть бесплатно можно на оригинальном сайте.'
+      : 'This game was made for the «Ботанутый Костя» channel. Copying or re-uploading it to other sites is not allowed. Play it for free on the original site.') + '</p>' +
+    '<a href="' + url + '" target="_top" rel="noopener" style="display:inline-block;margin-top:16px;padding:12px 22px;border-radius:12px;background:#ffcc33;color:#0f1630;font-weight:700;text-decoration:none">' +
+    (ru ? 'Играть на rating.kostya.app' : 'Play on rating.kostya.app') + '</a></div></body></html>';
+  function show() { try { document.documentElement.innerHTML = html.replace(/^<!doctype html><html>|<\/html>$/g, ''); } catch (e) { document.write(html); } }
+  show();
+  document.addEventListener('DOMContentLoaded', show);
+  window.addEventListener('load', show);
+  throw new Error('kostya-guard: not allowed on ' + L.hostname);
+})();</script><!-- /kostya-guard -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOOPHOLE</title>
+<link rel="stylesheet" href="assets/data/fonts.css">
+<script>/* the interface is laid out for 720 lines and scales with the window */
+(function(){var f=function(){document.documentElement.style.setProperty('--z',Math.max(.6,Math.min(innerHeight/720,innerWidth/1180)).toFixed(3))};f();addEventListener('resize',f)})();</script>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--cream:#fff3d9;--ink:#171225;--gold:#ffc53d;--coral:#ff5a4e;--teal:#29d3c2;--blue:#8fd8ff;--z:1;--vw:calc(1vw/var(--z));--vh:calc(1vh/var(--z))}
+html,body{height:100%;overflow:hidden;background:#0c0a14;color:var(--cream);font-family:'Barlow Condensed',sans-serif;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#hud,#fxl,#over{position:fixed;inset:0;pointer-events:none;zoom:var(--z)}
+.hide{opacity:0!important;pointer-events:none!important}
+.sh{text-shadow:0 2px 0 rgba(10,6,20,.75),0 0 14px rgba(10,6,20,.55)}
+/* letterbox */
+.lb{position:absolute;left:0;right:0;height:0;background:#000;transition:height .7s cubic-bezier(.2,.8,.2,1)}
+#lbt{top:0}#lbb{bottom:0}
+body.cine .lb{height:calc(var(--vh)*9.5)}
+body.cine #play{opacity:0}
+#play{position:absolute;inset:0;transition:opacity .35s}
+body.ttl #play{opacity:0}
+/* map */
+#map{position:absolute;left:26px;bottom:26px;width:236px;height:176px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 3px rgba(12,8,22,.85),0 0 0 5px var(--cream),0 12px 30px rgba(0,0,0,.45);transition:box-shadow .4s;background:#e9d9b4}
+#map canvas{width:100%;height:100%;display:block}
+#map.plan{box-shadow:0 0 0 3px rgba(6,20,46,.9),0 0 0 5px #7cc7ff,0 0 34px rgba(80,170,255,.55)}
+#mapt{position:absolute;left:28px;bottom:210px;font:700 13px 'Share Tech Mono',monospace;letter-spacing:.06em;color:var(--cream);opacity:.92}
+#hpw{position:absolute;left:26px;bottom:12px;width:236px;height:7px;background:rgba(12,8,22,.75);border-radius:4px;overflow:hidden}
+#hp{height:100%;width:100%;background:linear-gradient(90deg,#ff5a4e,#ffb03d 45%,#7cf09a);transform-origin:left;transition:transform .2s}
+/* stars */
+#stars{position:absolute;right:28px;top:22px;display:flex;gap:7px;transition:opacity .4s}
+#stars svg{width:40px;height:40px;fill:rgba(20,12,34,.55);stroke:rgba(255,243,217,.45);stroke-width:4;transition:fill .2s,stroke .2s,transform .3s}
+#stars svg.on{fill:var(--gold);stroke:#5b2f00;filter:drop-shadow(0 0 10px rgba(255,170,30,.7))}
+#stars.look svg.on{animation:blink .62s steps(2) infinite}
+#stars svg.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+#stars svg.fall{animation:fall 1.3s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes blink{50%{fill:#fff6de;stroke:#6aa8ff}}
+@keyframes pop{0%{transform:scale(2.6) rotate(-40deg)}}
+@keyframes fall{20%{transform:translateY(-14px) rotate(-20deg)}100%{transform:translateY(110vh) rotate(260deg)}}
+#hid{position:absolute;right:28px;top:74px;width:228px;text-align:right;font:700 15px 'Barlow Condensed';letter-spacing:.08em;transition:opacity .25s}
+#hid i{display:block;height:5px;margin-top:4px;background:rgba(12,8,22,.7);border-radius:3px;overflow:hidden}
+#hid i b{display:block;height:100%;background:#8fd8ff;transform-origin:right}
+/* objective */
+#obj{position:absolute;left:28px;top:24px;max-width:430px;transition:opacity .3s,transform .4s;padding:9px 16px 10px 14px;background:linear-gradient(90deg,rgba(18,10,30,.84),rgba(18,10,30,.62) 86%,rgba(18,10,30,.12));padding-right:26px;border-left:5px solid var(--gold)}
+#obj small{display:block;font:700 13px 'Share Tech Mono';letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+#obj div{font:700 25px/1.06 'Barlow Condensed'}
+#obj span{display:block;font:500 17px/1.15 'Barlow Condensed';opacity:.82;margin-top:2px}
+#obj.new{animation:slide .55s cubic-bezier(.2,1.2,.3,1)}
+@keyframes slide{0%{transform:translateX(-120%)}}
+/* speed */
+#spd{position:absolute;right:30px;bottom:24px;text-align:right;transition:opacity .3s}
+#spd b{font:400 66px/.8 'Anton';letter-spacing:.01em}
+#spd u{text-decoration:none;font:700 17px 'Barlow Condensed';opacity:.8;margin-left:5px}
+#spd em{display:block;font:400 21px 'Righteous';color:var(--gold);margin-bottom:9px}
+#spd i{display:block;width:190px;height:6px;margin:11px 0 0 auto;background:rgba(12,8,22,.7);border-radius:3px;overflow:hidden}
+#spd i b{display:block;height:100%;background:var(--teal);transform-origin:left}
+/* text */
+#sub{position:absolute;left:50%;bottom:38px;transform:translateX(-50%);width:min(760px,calc(var(--vw)*54));text-align:center;font:500 25px/1.18 'Barlow Condensed';transition:opacity .18s}
+#sub b{font:700 16px 'Barlow Condensed';letter-spacing:.14em;display:block;margin-bottom:1px}
+body.cine #sub{bottom:calc(var(--vh)*9.5 + 20px);width:min(900px,calc(var(--vw)*80));font-size:28px}
+#note{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);font:700 22px 'Barlow Condensed';letter-spacing:.03em;background:rgba(18,10,30,.8);padding:7px 16px 8px;border-radius:9px;white-space:nowrap;transition:opacity .15s}
+kbd{font:400 17px 'Anton';display:inline-block;min-width:27px;padding:1px 8px 2px;margin-right:8px;text-align:center;border-radius:6px;background:var(--cream);color:var(--ink);box-shadow:0 3px 0 #b99f6c}
+#radio{position:absolute;left:50%;top:26px;transform:translateX(-50%);text-align:center;transition:opacity .4s}
+#radio b{font:400 32px 'Righteous';display:block;color:#ff9be0}
+#radio span{font:500 18px 'Barlow Condensed';opacity:.85}
+#toast{position:absolute;left:28px;top:128px;font:700 20px/1.25 'Barlow Condensed';max-width:380px;transition:opacity .3s;background:rgba(18,10,30,.62);padding:8px 14px;border-radius:8px}
+#bust{position:absolute;left:50%;top:34%;transform:translateX(-50%);width:260px;text-align:center;font:400 26px 'Anton';letter-spacing:.05em;color:#fff}
+#bust i{display:block;height:9px;margin-top:6px;border-radius:5px;background:rgba(12,8,22,.75);overflow:hidden}
+#bust i b{display:block;height:100%;background:linear-gradient(90deg,#3a7bff,#ff3b3b);transform-origin:left}
+#big{position:absolute;left:0;right:0;top:21%;text-align:center;transition:opacity .4s}
+#big b{display:block;font:400 min(calc(var(--vw)*12),150px)/1 'Anton';letter-spacing:.01em;text-shadow:0 6px 0 rgba(10,6,20,.8),0 0 60px rgba(0,0,0,.6)}
+#big span{font:700 28px 'Barlow Condensed';letter-spacing:.06em}
+#big.in b{animation:slam .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes slam{0%{transform:scale(3);opacity:0}}
+#roll{position:absolute;left:87%;top:54%;transform:translate(-50%,-50%);text-align:center;transition:opacity .25s}
+#roll .k{position:relative;width:118px;height:118px;margin:0 auto 10px}
+#roll .k b{position:absolute;inset:19px;border-radius:16px;background:var(--cream);color:var(--ink);font:400 54px/78px 'Anton';box-shadow:0 7px 0 #b99f6c}
+#roll.dn .k b{transform:translateY(5px);box-shadow:0 2px 0 #b99f6c}
+#roll svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#roll p{font:400 30px/1.05 'Anton';letter-spacing:.03em;width:220px;margin:0 auto}
+#roll.idle .k{animation:beat .55s infinite alternate}
+@keyframes beat{to{transform:scale(1.13)}}
+#vig{position:absolute;inset:0;box-shadow:inset 0 0 190px 40px #d3121a;opacity:0}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+/* full map */
+#bm{position:absolute;inset:0;background:rgba(9,6,18,.78);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .25s}
+#bm canvas{width:min(calc(var(--vw)*94),calc(var(--vh)*150));border-radius:10px;box-shadow:0 20px 60px #000}
+#bm p{font:500 20px 'Barlow Condensed';margin-top:14px;opacity:.8}
+/* title, pause, end */
+#over>div{position:absolute;inset:0;transition:opacity .6s}
+.act{pointer-events:auto}
+#ttl{display:flex;flex-direction:column;justify-content:center;padding:0 calc(var(--vw)*6);background:linear-gradient(90deg,rgba(16,8,30,.80),rgba(16,8,30,.30) 48%,transparent 72%);cursor:pointer}
+.logo{display:flex;align-items:center;font:400 min(calc(var(--vw)*13.2),176px)/.92 'Anton';letter-spacing:-.005em;color:var(--cream);filter:drop-shadow(0 7px 0 rgba(12,6,24,.85))}
+.logo svg{height:.86em;width:.86em;margin:.05em .015em 0}
+.logo svg g{transform-origin:50% 50%;animation:spin 26s linear infinite}
+.logo svg.r g{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ttl h2{font:700 min(calc(var(--vw)*2.5),31px)/1.2 'Barlow Condensed';margin:16px 0 28px;max-width:640px}
+#go{font:400 31px 'Anton';letter-spacing:.05em;color:var(--ink);background:var(--gold);border:0;padding:12px 30px 14px;border-radius:9px;box-shadow:0 6px 0 #a4660c;cursor:pointer;align-self:flex-start}
+#go:hover{transform:translateY(2px);box-shadow:0 4px 0 #a4660c}
+#keys{display:grid;grid-template-columns:auto auto;gap:6px 26px;margin-top:32px;font:500 18px 'Barlow Condensed';align-self:flex-start}
+#keys kbd{font-size:14px;min-width:0;padding:1px 7px;margin-right:6px}
+#cr{position:absolute;right:26px;bottom:18px;font:500 15px 'Barlow Condensed';opacity:.62}
+#ld{background:#0f0b1c;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#ld .bar{width:340px;height:10px;border-radius:6px;background:#2a2240;overflow:hidden;margin:22px 0 12px}
+#ld .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+#ld p{font:700 18px 'Share Tech Mono'}
+#pau{background:rgba(12,6,24,.74);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#pau h1{font:400 84px 'Anton'}
+.btn{font:400 25px 'Anton';letter-spacing:.04em;color:var(--ink);background:var(--cream);border:0;padding:9px 26px 11px;border-radius:9px;box-shadow:0 5px 0 #b99f6c;cursor:pointer;min-width:260px}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #b99f6c}
+.btn.hot{background:var(--coral);color:#fff;box-shadow:0 5px 0 #96231b}
+#end{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 46%,rgba(10,6,20,.66),rgba(10,6,20,.88));text-align:center}
+#end h3{font:700 24px 'Barlow Condensed';letter-spacing:.3em;margin:14px 0 2px}
+#end h1{font:400 min(calc(var(--vw)*5.6),74px)/1 'Anton';color:var(--gold)}
+#end .st{display:flex;gap:34px;margin:22px 0 26px}
+#end .st div{min-width:96px}
+#end .st b{display:block;font:400 40px 'Anton'}
+#end .st span{font:500 17px 'Barlow Condensed';opacity:.8}
+#end .row{display:flex;gap:18px}
+#end .logo{font-size:min(calc(var(--vw)*10),136px)}
+#dst{height:44px;margin-top:16px;font-size:34px;color:var(--gold);letter-spacing:4px}
+#err{position:fixed;left:0;right:0;bottom:0;padding:10px 16px;background:#7a1020;font:14px monospace;display:none;z-index:9;white-space:pre-wrap}
+</style>
+</head>
+<body class="ttl">
+<canvas id="c" tabindex="0"></canvas>
+<div id="hud"></div>
+<div id="over"><div id="ld"><div class="logo" style="font-size:96px">LOOPHOLE</div><div class="bar"><i id="ldb"></i></div><p id="ldt">Unrolling the city&hellip;</p></div></div>
+<div id="err"></div>
+<script>
+window.LH_step=function(p,t){document.getElementById('ldb').style.width=p+'%';if(t)document.getElementById('ldt').textContent=t};
+window.addEventListener('error',function(e){var d=document.getElementById('err');d.style.display='block';d.textContent='Something broke: '+(e.message||e.target&&e.target.src||'unknown')},true);
+</script>
+<script src="assets/data/cars.js"></script>
+<script>LH_step(14,'Stealing the cars\u2026')</script>
+<script src="assets/data/chars.js"></script>
+<script>LH_step(38,'Employing the police\u2026')</script>
+<script src="assets/data/voice.js"></script>
+<script>LH_step(50,'Halfway there\u2026')</script>
+<script src="assets/game.js"></script>
+</body>
+</html>
